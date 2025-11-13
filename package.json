@@ -1,0 +1,88 @@
+{
+  "name": "angular-translate-navigator",
+  "displayName": "Angular Translation Navigator",
+  "description": "Navigate from Angular template translation keys to their JSON translations (Multi-language support)",
+  "version": "1.0.0",
+  "publisher": "KewinFernando",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "angular-translate-navigator.goToTranslation",
+        "title": "Go to Translation"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "angular-translate-navigator.goToTranslation",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": [
+      {
+        "title": "Angular Translation Navigator",
+        "properties": {
+          "angularTranslationNavigator.translationFiles": {
+            "type": "array",
+            "default": [
+              {
+                "language": "French",
+                "path": "fr.json"
+              },
+              {
+                "language": "English",
+                "path": "en.json"
+              },
+              {
+                "language": "Arabic",
+                "path": "ar.json"
+              }
+            ],
+            "markdownDescription": "List of translation files with their language names and paths (relative to workspace root). Each entry should have `language` (display name) and `path` (file path).",
+            "items": {
+              "type": "object",
+              "properties": {
+                "language": {
+                  "type": "string",
+                  "description": "Display name for the language"
+                },
+                "path": {
+                  "type": "string",
+                  "description": "Relative path to the translation JSON file from workspace root"
+                }
+              },
+              "required": [
+                "language",
+                "path"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "eslint": "^8.9.0",
+    "glob": "^7.2.0",
+    "mocha": "^9.2.1",
+    "typescript": "^4.5.5",
+    "@vscode/test-electron": "^2.1.2"
+  }
+}
