@@ -20,10 +20,6 @@ Navigate seamlessly from Angular template translation keys to their JSON transla
 
 ⚡ **Special Characters**: Supports keys with `&`, `-`, `_` (e.g., `SHARED.GENERAL.REOPEN_&_ASSIGN`)
 
-## Demo
-
-<!-- ![Demo](images/demo.gif) -->
-
 ## Usage
 
 ### 1. Configure Language Folders
